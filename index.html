@@ -44,7 +44,8 @@ aside .foot a{text-decoration:none}aside .foot a:hover{color:#fff}
 .lang button[aria-pressed=true]{color:var(--ink);font-weight:500}
 @media(max-width:900px){.lang{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}.lang button{color:#c4c4c4}.lang button[aria-pressed=true]{color:#fff}}
 @media(min-width:901px) and (max-height:1000px){aside{padding-bottom:26px}aside h1{font-size:38px;margin-top:24px}aside .role{margin-top:10px}aside nav{margin-top:22px;gap:3px}aside .foot{padding-top:18px}}
-@media(min-width:901px) and (max-height:899px){aside{position:static;height:auto;overflow:visible}}
+aside .meta{display:flex;flex-direction:column;flex:1}
+@media(min-width:901px) and (max-height:899px){aside{position:static;height:auto;overflow:visible}aside .meta{position:sticky;top:0;flex:none;padding-top:28px}aside .meta h1{margin-top:0}}
 @media(max-width:900px){
  .wrap{grid-template-columns:minmax(0,1fr)}
  aside{position:static;height:auto;padding:0 24px 32px;display:block}
@@ -57,21 +58,23 @@ aside .foot a{text-decoration:none}aside .foot a:hover{color:#fff}
 </style>
 <aside>
  <figure><img src="assets/portrait.jpg" alt="Portrait of María Victoria Carro"></figure>
- <div>
-  <h1>María Victoria Carro</h1>
-  <p class="role"><span lang="en">AI safety researcher. PhD candidate, University of Genoa. Founder and director of <a href="https://fair-uba.com/" target="_blank" rel="noopener">FAIR</a>, University of Buenos Aires.</span><span lang="es">Investigadora en seguridad de la IA. Doctoranda, Universidad de Génova. Fundadora y directora de <a href="https://fair-uba.com/" target="_blank" rel="noopener">FAIR</a>, Universidad de Buenos Aires.</span></p>
- </div>
- <nav aria-label="Sections">
-  <a href="#about"><span lang="en">About</span><span lang="es">Sobre mí</span></a>
-  <a href="#research"><span lang="en">Research</span><span lang="es">Investigación</span></a>
-  <a href="#background"><span lang="en">Experience</span><span lang="es">Experiencia</span></a>
-  <a href="#talks"><span lang="en">Talks</span><span lang="es">Charlas</span></a>
-  <a href="#teaching"><span lang="en">Teaching</span><span lang="es">Docencia</span></a>
-  <a href="#media"><span lang="en">In the media</span><span lang="es">En los medios</span></a>
-  <a href="#contact"><span lang="en">Contact</span><span lang="es">Contacto</span></a>
- </nav>
- <div class="foot">
-  <div class="links"><a href="https://scholar.google.com/citations?user=Ndc4M3YAAAAJ" target="_blank" rel="noopener">Scholar</a><a href="#">LinkedIn</a><a href="#">CV</a></div>
+ <div class="meta">
+  <div>
+   <h1>María Victoria Carro</h1>
+   <p class="role"><span lang="en">AI safety researcher. PhD candidate, University of Genoa. Founder and director of <a href="https://fair-uba.com/" target="_blank" rel="noopener">FAIR</a>, University of Buenos Aires.</span><span lang="es">Investigadora en seguridad de la IA. Doctoranda, Universidad de Génova. Fundadora y directora de <a href="https://fair-uba.com/" target="_blank" rel="noopener">FAIR</a>, Universidad de Buenos Aires.</span></p>
+  </div>
+  <nav aria-label="Sections">
+   <a href="#about"><span lang="en">About</span><span lang="es">Sobre mí</span></a>
+   <a href="#research"><span lang="en">Research</span><span lang="es">Investigación</span></a>
+   <a href="#background"><span lang="en">Experience</span><span lang="es">Experiencia</span></a>
+   <a href="#talks"><span lang="en">Talks</span><span lang="es">Charlas</span></a>
+   <a href="#teaching"><span lang="en">Teaching</span><span lang="es">Docencia</span></a>
+   <a href="#media"><span lang="en">In the media</span><span lang="es">En los medios</span></a>
+   <a href="#contact"><span lang="en">Contact</span><span lang="es">Contacto</span></a>
+  </nav>
+  <div class="foot">
+   <div class="links"><a href="https://scholar.google.com/citations?user=Ndc4M3YAAAAJ" target="_blank" rel="noopener">Scholar</a><a href="#">LinkedIn</a><a href="#">CV</a></div>
+  </div>
  </div>
 </aside>
 
