@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>María Victoria Carro</title>
 <meta name="claude:search" content="Personal academic website of an AI safety researcher, with a fixed black side column holding a color portrait, name and navigation. The main column lists an about text with a timeline of research visits, publications, experience and education with filters by type, talks, teaching and media coverage. Minimal black and white design set in Inter, with an English and Spanish language switch.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
 <meta name="description" content="María Victoria Carro is an AI safety researcher and PhD candidate at the University of Genoa, and founder of FAIR at the University of Buenos Aires.">
 <style>
 @font-face{font-family:'Inter';src:url(assets/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -18,7 +21,7 @@ a{color:inherit}
 html[lang=en] [lang=es],html[lang=es] [lang=en]{display:none}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-.wrap{display:grid;grid-template-columns:minmax(340px,440px) minmax(0,1fr)}
+.wrap{display:grid;grid-template-columns:minmax(360px,480px) minmax(0,1fr)}
 </style>
 </head>
 <body>
@@ -26,24 +29,26 @@ html[lang=en] [lang=es],html[lang=es] [lang=en]{display:none}
 
 <style>
 aside{background:#000;color:#fff;position:sticky;top:0;height:100vh;overflow-y:auto;padding:48px 48px 40px;display:flex;flex-direction:column}
-aside figure{flex:none;aspect-ratio:4/5;height:min(42vh,440px);max-width:100%;overflow:hidden;background:#222}
+aside figure{flex:none;aspect-ratio:1/1;width:100%;overflow:hidden;background:#222}
 aside img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
 aside h1{font-weight:300;font-size:44px;line-height:1.02;letter-spacing:-.035em;margin-top:32px}
 aside .role{font-weight:300;font-size:15px;line-height:1.6;color:#b3b3b3;margin-top:14px}
 aside nav{margin-top:34px;display:flex;flex-direction:column;gap:9px;font-size:15px}
 aside nav a{text-decoration:none;color:#8c8c8c;transition:color .2s;width:fit-content}
 aside nav a:hover,aside nav a.on{color:#fff}
-aside .foot{margin-top:auto;padding-top:36px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:14px;color:#8c8c8c;flex-wrap:wrap}
+aside .foot{margin-top:auto;padding-top:36px;display:flex;justify-content:flex-start;align-items:center;gap:16px;font-size:14px;color:#8c8c8c;flex-wrap:wrap}
 aside .foot a{text-decoration:none}aside .foot a:hover{color:#fff}
 .links{display:flex;gap:16px}
-.lang{display:flex;gap:4px}
-.lang button{background:none;border:0;color:#8c8c8c;font:inherit;font-size:14px;cursor:pointer;padding:6px 6px;min-height:32px}
-.lang button[aria-pressed=true]{color:#fff}
-@media(min-width:901px) and (max-height:820px){aside{padding-top:32px}aside figure{height:30vh}aside h1{font-size:36px;margin-top:22px}aside .role{margin-top:10px}aside nav{margin-top:22px;gap:5px}aside .foot{padding-top:22px}}
+.lang{position:fixed;top:22px;right:28px;z-index:5;display:flex;gap:2px;background:var(--bg);border-radius:20px;padding:2px}
+.lang button{background:none;border:0;color:var(--soft);font:inherit;font-size:14px;cursor:pointer;padding:6px 8px;min-height:32px}
+.lang button[aria-pressed=true]{color:var(--ink);font-weight:500}
+@media(max-width:900px){.lang{position:absolute;top:16px;right:16px;background:none}.lang button{color:#8c8c8c}.lang button[aria-pressed=true]{color:#fff}}
+@media(min-width:901px) and (max-height:960px){aside{padding-top:36px;padding-bottom:28px}aside h1{font-size:38px;margin-top:24px}aside .role{margin-top:10px}aside nav{margin-top:24px;gap:4px}aside .foot{padding-top:20px}}
+@media(min-width:901px) and (max-height:820px){aside figure{width:min(100%,42vh)}aside .foot{display:none}}
 @media(max-width:900px){
  .wrap{grid-template-columns:minmax(0,1fr)}
- aside{position:static;height:auto;padding:28px 24px 32px;display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:22px;align-items:end}
- aside figure{height:auto;width:100%}
+ aside{position:static;height:auto;padding:64px 24px 32px;display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:20px;align-items:end}
+ aside figure{width:100%}
  aside h1{font-size:32px;margin-top:0}
  aside .role{font-size:14px;margin-top:8px}
  aside nav{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:6px 18px;margin-top:26px}
@@ -66,11 +71,11 @@ aside .foot a{text-decoration:none}aside .foot a:hover{color:#fff}
   <a href="#contact"><span lang="en">Contact</span><span lang="es">Contacto</span></a>
  </nav>
  <div class="foot">
-  <div class="lang" role="group" aria-label="Language"><button id="b-en" aria-pressed="true">EN</button><button id="b-es" aria-pressed="false">ES</button></div>
   <div class="links"><a href="#">Scholar</a><a href="#">LinkedIn</a><a href="#">CV</a></div>
  </div>
 </aside>
 
+<div class="lang" role="group" aria-label="Language"><button id="b-en" aria-pressed="true">EN</button><button id="b-es" aria-pressed="false">ES</button></div>
 <main>
 <style>
 main{padding:80px clamp(24px,7vw,112px) 96px}
@@ -97,23 +102,29 @@ h2{font-weight:300;font-size:36px;line-height:1.05;letter-spacing:-.03em;margin-
 .tl .yr{display:block;font-size:13px;color:var(--soft);height:22px}
 .tl .dot{display:block;position:relative;z-index:1;width:7px;height:7px;border-radius:50%;background:var(--ink);margin-top:3px}
 .tl .uni{display:block;font-size:14px;line-height:1.4;margin-top:14px}
+.tl .st{display:block;font-size:13px;line-height:1.45;color:var(--soft);margin-top:4px}
+.tl.anim li{opacity:0;transform:translateY(8px);transition:opacity .6s ease,transform .6s ease;transition-delay:calc(var(--i)*.28s)}
+.tl.anim li:after{transform:scaleX(0);transform-origin:left;transition:transform .45s ease;transition-delay:calc(var(--i)*.28s + .25s)}
+.tl.anim.in li{opacity:1;transform:none}
+.tl.anim.in li:after{transform:none}
 @media(max-width:600px){
  .tl{grid-template-columns:minmax(0,1fr);gap:16px;padding-left:22px}
  .tl .dot{position:absolute;left:-22px;top:7px;margin:0}
  .tl li:not(:last-child):after{left:-19px;right:auto;top:14px;bottom:-23px;border-top:0;border-left:1px solid var(--ink)}
  .tl .yr{height:auto}.tl .uni{margin-top:0}
+ .tl.anim li:after{transform:scaleY(0);transform-origin:top}
 }
 </style>
 <section id="about" class="about">
  <h2><span lang="en">About</span><span lang="es">Sobre mí</span></h2>
- <p lang="en">I am an AI safety researcher completing a PhD in Security, Risk and Vulnerability at the University of Genoa. I trained as a lawyer at the University of Buenos Aires, graduating with an honours diploma and gold medal, and during my doctorate I have been a research visitor at the Causal Cognition Lab at UCL, the Causality in Cognition Lab at Stanford and the Leverhulme Centre for the Future of Intelligence in Cambridge. My work spans technical AI safety and evaluations, cognitive science and AI governance, sometimes within one of these fields and sometimes across them.</p>
- <p lang="es">Soy investigadora en seguridad de la IA y estoy terminando un doctorado en Seguridad, Riesgo y Vulnerabilidad en la Universidad de Génova. Me formé como abogada en la Universidad de Buenos Aires, donde me gradué con diploma de honor y medalla de oro, y durante el doctorado fui investigadora visitante en el Causal Cognition Lab de UCL, en el Causality in Cognition Lab de Stanford y en el Leverhulme Centre for the Future of Intelligence de Cambridge. Mi trabajo abarca la seguridad técnica y la evaluación de sistemas de IA, las ciencias cognitivas y la gobernanza de la IA, a veces dentro de un solo campo y a veces combinándolos.</p>
+ <p lang="en">I am an AI safety researcher completing a PhD in Security, Risk and Vulnerability at the University of Genoa (expected February 2027). I trained as a lawyer at the University of Buenos Aires, graduating with an honours diploma and gold medal, and during my doctorate I have been a research visitor at the Causal Cognition Lab at UCL, the Causality in Cognition Lab at Stanford and the Leverhulme Centre for the Future of Intelligence in Cambridge. My work spans technical AI safety and evaluations, cognitive science and AI governance.</p>
+ <p lang="es">Soy investigadora en seguridad de la IA y estoy terminando un doctorado en Seguridad, Riesgo y Vulnerabilidad en la Universidad de Génova (finalización estimada: febrero de 2027). Me formé como abogada en la Universidad de Buenos Aires, donde me gradué con diploma de honor y medalla de oro, y durante el doctorado fui investigadora visitante en el Causal Cognition Lab de UCL, en el Causality in Cognition Lab de Stanford y en el Leverhulme Centre for the Future of Intelligence de Cambridge. Mi trabajo abarca la seguridad técnica y la evaluación de sistemas de IA, las ciencias cognitivas y la gobernanza de la IA.</p>
  <ol class="tl" aria-label="Timeline">
-  <li><span class="yr">2017</span><i class="dot"></i><span class="uni"><span lang="en">University of Buenos Aires</span><span lang="es">Universidad de Buenos Aires</span></span></li>
-  <li><span class="yr">2023</span><i class="dot"></i><span class="uni"><span lang="en">University of Genoa</span><span lang="es">Universidad de Génova</span></span></li>
-  <li><span class="yr">2025</span><i class="dot"></i><span class="uni"><span lang="en">University College London</span><span lang="es">University College London</span></span></li>
-  <li><span class="yr">2026</span><i class="dot"></i><span class="uni"><span lang="en">Stanford University</span><span lang="es">Universidad de Stanford</span></span></li>
-  <li><span class="yr">2026</span><i class="dot"></i><span class="uni"><span lang="en">University of Cambridge</span><span lang="es">Universidad de Cambridge</span></span></li>
+  <li style="--i:0"><span class="yr">2017</span><i class="dot"></i><span class="uni"><span lang="en">University of Buenos Aires</span><span lang="es">Universidad de Buenos Aires</span></span><span class="st"><span lang="en">Law degree</span><span lang="es">Abogacía</span></span></li>
+  <li style="--i:1"><span class="yr">2023</span><i class="dot"></i><span class="uni"><span lang="en">University of Genoa</span><span lang="es">Universidad de Génova</span></span><span class="st"><span lang="en">PhD candidate (expected February 2027)</span><span lang="es">Doctoranda (finalización estimada: febrero de 2027)</span></span></li>
+  <li style="--i:2"><span class="yr">2025</span><i class="dot"></i><span class="uni"><span lang="en">University College London</span><span lang="es">University College London</span></span><span class="st"><span lang="en">Visiting researcher</span><span lang="es">Investigadora visitante</span></span></li>
+  <li style="--i:3"><span class="yr">2026</span><i class="dot"></i><span class="uni"><span lang="en">Stanford University</span><span lang="es">Universidad de Stanford</span></span><span class="st"><span lang="en">Visiting researcher</span><span lang="es">Investigadora visitante</span></span></li>
+  <li style="--i:4"><span class="yr">2026</span><i class="dot"></i><span class="uni"><span lang="en">University of Cambridge</span><span lang="es">Universidad de Cambridge</span></span><span class="st"><span lang="en">Visiting researcher</span><span lang="es">Investigadora visitante</span></span></li>
  </ol>
  <p lang="en">In 2024 I founded <strong>FAIR</strong>, a volunteer-based, multidisciplinary AI safety research group at the Faculty of Law of the University of Buenos Aires. I set its research agenda and coordinate a team of around 20 researchers, with the aim of contributing to the field while building research capacity in Argentina.</p>
  <p lang="es">En 2024 fundé <strong>FAIR</strong>, un grupo de investigación en seguridad de la IA, multidisciplinario y voluntario, en la Facultad de Derecho de la Universidad de Buenos Aires. Defino su agenda de investigación y coordino un equipo de alrededor de 20 investigadores, con el objetivo de aportar al campo y, a la vez, formar capacidad de investigación en Argentina.</p>
@@ -169,7 +180,7 @@ h2{font-weight:300;font-size:36px;line-height:1.05;letter-spacing:-.03em;margin-
  </div>
  <h3><span lang="en">Education</span><span lang="es">Formación</span></h3>
  <div class="list">
-  <div class="it"><div class="y"><span lang="en">Since 2023</span><span lang="es">Desde 2023</span></div><div><div class="t"><span lang="en">PhD in Security, Risk and Vulnerability, University of Genoa</span><span lang="es">Doctorado en Seguridad, Riesgo y Vulnerabilidad, Universidad de Génova</span></div><div class="m"><span lang="en">Expected completion January 2027</span><span lang="es">Finalización prevista en enero de 2027</span></div></div></div>
+  <div class="it"><div class="y"><span lang="en">Since 2023</span><span lang="es">Desde 2023</span></div><div><div class="t"><span lang="en">PhD in Security, Risk and Vulnerability, University of Genoa</span><span lang="es">Doctorado en Seguridad, Riesgo y Vulnerabilidad, Universidad de Génova</span></div><div class="m"><span lang="en">Expected completion February 2027</span><span lang="es">Finalización estimada: febrero de 2027</span></div></div></div>
   <div class="it"><div class="y">2023</div><div><div class="t"><span lang="en">Columbia Summer Program in American Law, Amsterdam</span><span lang="es">Columbia Summer Program in American Law, Ámsterdam</span></div><div class="m"><span lang="en">Full scholarship for academic excellence</span><span lang="es">Beca completa por excelencia académica</span></div></div></div>
   <div class="it"><div class="y">2023</div><div><div class="t"><span lang="en">Law degree, University of Buenos Aires</span><span lang="es">Abogada, Universidad de Buenos Aires</span></div><div class="m"><span lang="en">Honours diploma and gold medal. Exchange terms at Universidad Complutense de Madrid and NYU Buenos Aires</span><span lang="es">Diploma de honor y medalla de oro. Intercambios en la Universidad Complutense de Madrid y NYU Buenos Aires</span></div></div></div>
  </div>
@@ -252,6 +263,12 @@ fb.forEach(b=>b.addEventListener('click',()=>{
  pubs.forEach(p=>{p.style.display=(f==='all'||p.dataset.t===f)?'':'none'});
 }));
 
+const tl=document.querySelector('.tl');
+if(tl&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ tl.classList.add('anim');
+ const tlo=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){tl.classList.add('in');tlo.disconnect()}},{threshold:.35});
+ tlo.observe(tl);
+}
 const links=[...document.querySelectorAll('aside nav a')];
 const spy=new IntersectionObserver(es=>{
  es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}});
