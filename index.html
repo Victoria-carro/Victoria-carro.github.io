@@ -53,6 +53,7 @@ header.top nav a.on{color:var(--ink);border-bottom-color:var(--ink)}
 .lang{flex:none;display:flex;gap:2px}
 .lang button{background:none;border:0;color:var(--soft);font:inherit;font-size:13px;cursor:pointer;padding:6px 6px;min-height:36px}
 .lang button[aria-pressed=true]{color:var(--ink);font-weight:500}
+@media(max-width:1380px){header.top{gap:14px}header.top nav{gap:17px}header.top nav a{font-size:13.5px}}
 @media(max-width:900px){header.top{height:54px;gap:14px}header.top nav{gap:20px}header.top nav a{font-size:14px}}
 @media(min-width:901px) and (max-height:899px){aside{position:static;height:auto;overflow:visible}aside .meta{position:sticky;top:0;flex:none;padding-top:28px}aside .meta h1{margin-top:0}}
 @media(max-width:900px){
@@ -90,7 +91,6 @@ header.top nav a.on{color:var(--ink);border-bottom-color:var(--ink)}
   <a href="#talks"><span lang="en">Talks</span><span lang="es">Charlas</span></a>
   <a href="#teaching"><span lang="en">Teaching</span><span lang="es">Docencia</span></a>
   <a href="#media"><span lang="en">Media</span><span lang="es">Medios</span></a>
-  <a href="#contact"><span lang="en">Contact</span><span lang="es">Contacto</span></a>
  </nav>
  <div class="lang" role="group" aria-label="Language"><button id="b-en" aria-pressed="true">EN</button><button id="b-es" aria-pressed="false">ES</button></div>
 </header>
