@@ -21,7 +21,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#000,#f2f2f2);--soft:light-dark(#707070,#9a9a9a);--line:light-dark(#ececec,#262626)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:40px}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{background:var(--bg);color:var(--ink);font:15px/1.65 'Inter',system-ui,sans-serif;font-feature-settings:'cv11','ss01';-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 html[lang=en] [lang=es],html[lang=es] [lang=en]{display:none}
@@ -39,19 +39,21 @@ aside figure{flex:none;aspect-ratio:1/1;width:100%;margin:0;overflow:hidden;back
 aside img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
 aside h1{font-weight:400;font-size:28px;line-height:1.15;letter-spacing:-.022em;margin-top:28px}
 aside .role{font-size:13.5px;line-height:1.6;color:#a3a3a3;margin-top:10px;max-width:34em}
-aside nav{margin-top:30px;display:flex;flex-direction:column;gap:6px;font-size:14px}
-aside nav a{text-decoration:none;color:#858585;transition:color .2s;width:fit-content;position:relative}
-aside nav a:hover,aside nav a.on{color:#fff}
-aside nav a.on:before{content:'';position:absolute;left:-18px;top:50%;width:10px;border-top:1px solid #fff}
-aside .foot{margin-top:auto;padding-top:32px;display:flex;justify-content:flex-start;align-items:center;gap:16px;font-size:13px;color:#858585;flex-wrap:wrap}
-aside .foot a{text-decoration:none}aside .foot a:hover{color:#fff}
-.links{display:flex;gap:18px}
-.lang{position:fixed;top:22px;right:28px;z-index:5;display:flex;gap:2px;background:var(--bg);border-radius:20px;padding:2px}
-.lang button{background:none;border:0;color:var(--soft);font:inherit;font-size:13px;cursor:pointer;padding:6px 8px;min-height:32px}
-.lang button[aria-pressed=true]{color:var(--ink);font-weight:500}
-@media(max-width:900px){.lang{position:absolute;top:30px;right:30px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}.lang button{color:#c4c4c4}.lang button[aria-pressed=true]{color:#fff}}
-@media(min-width:901px) and (max-height:1000px){aside{padding-bottom:26px}aside h1{margin-top:22px}aside nav{margin-top:22px;gap:3px}aside .foot{padding-top:18px}}
+@media(min-width:901px) and (max-height:1000px){aside h1{margin-top:22px}}
 aside .meta{display:flex;flex-direction:column;flex:1}
+.contact-l{list-style:none;margin-top:28px;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.contact-l a{color:#b8b8b8;text-decoration:none;transition:color .2s}
+.contact-l a:hover{color:#fff}
+header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin:0 calc(-1*var(--px));padding:0 var(--px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}
+header.top nav{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;height:100%;align-items:stretch}
+header.top nav::-webkit-scrollbar{display:none}
+header.top nav a{flex:none;display:flex;align-items:center;font-size:14px;color:var(--soft);text-decoration:none;border-bottom:1.5px solid transparent;padding-top:1.5px;transition:color .2s,border-color .2s}
+header.top nav a:hover{color:var(--ink)}
+header.top nav a.on{color:var(--ink);border-bottom-color:var(--ink)}
+.lang{flex:none;display:flex;gap:2px}
+.lang button{background:none;border:0;color:var(--soft);font:inherit;font-size:13px;cursor:pointer;padding:6px 6px;min-height:36px}
+.lang button[aria-pressed=true]{color:var(--ink);font-weight:500}
+@media(max-width:900px){header.top{height:54px;gap:14px}header.top nav{gap:20px}header.top nav a{font-size:14px}}
 @media(min-width:901px) and (max-height:899px){aside{position:static;height:auto;overflow:visible}aside .meta{position:sticky;top:0;flex:none;padding-top:28px}aside .meta h1{margin-top:0}}
 @media(max-width:900px){
  .wrap{grid-template-columns:minmax(0,1fr)}
@@ -59,9 +61,6 @@ aside .meta{display:flex;flex-direction:column;flex:1}
  aside figure{width:100%;margin:0;max-height:none}
  aside h1{font-size:26px;margin-top:22px}
  aside .role{font-size:13.5px;margin-top:8px}
- aside nav{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:4px 18px;margin-top:22px}
- aside nav a.on:before{display:none}
- aside .foot{grid-column:1/-1;padding-top:22px}
 }
 </style>
 <aside>
@@ -71,25 +70,33 @@ aside .meta{display:flex;flex-direction:column;flex:1}
    <h1>María Victoria Carro</h1>
    <p class="role"><span lang="en">AI safety researcher. PhD candidate, University of Genoa. Founder and director of <a href="https://fair-uba.com/" target="_blank" rel="noopener">FAIR</a>, University of Buenos Aires.</span><span lang="es">Investigadora en seguridad de la IA. Doctoranda, Universidad de Génova. Fundadora y directora de <a href="https://fair-uba.com/" target="_blank" rel="noopener">FAIR</a>, Universidad de Buenos Aires.</span></p>
   </div>
-  <nav aria-label="Sections">
-   <a href="#about"><span lang="en">About</span><span lang="es">Sobre mí</span></a>
-   <a href="#research"><span lang="en">Research</span><span lang="es">Investigación</span></a>
-   <a href="#background"><span lang="en">Experience</span><span lang="es">Experiencia</span></a>
-   <a href="#talks"><span lang="en">Talks</span><span lang="es">Charlas</span></a>
-   <a href="#teaching"><span lang="en">Teaching</span><span lang="es">Docencia</span></a>
-   <a href="#media"><span lang="en">In the media</span><span lang="es">En los medios</span></a>
-   <a href="#contact"><span lang="en">Contact</span><span lang="es">Contacto</span></a>
-  </nav>
-  <div class="foot">
-   <div class="links"><a href="https://scholar.google.com/citations?user=Ndc4M3YAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a href="https://github.com/Victoria-carro" target="_blank" rel="noopener">GitHub</a><a href="#contact">Email</a></div>
-  </div>
+  <ul class="contact-l">
+   <li><a href="mailto:victoriacarrouba@gmail.com">victoriacarrouba@gmail.com</a></li>
+   <li><a href="https://scholar.google.com/citations?user=Ndc4M3YAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
+   <li><a href="https://github.com/Victoria-carro" target="_blank" rel="noopener">GitHub</a></li>
+   <li><a href="https://fair-uba.com/" target="_blank" rel="noopener">FAIR</a></li>
+  </ul>
  </div>
 </aside>
 
-<div class="lang" role="group" aria-label="Language"><button id="b-en" aria-pressed="true">EN</button><button id="b-es" aria-pressed="false">ES</button></div>
 <main>
+<header class="top">
+ <nav aria-label="Sections">
+  <a href="#about"><span lang="en">About</span><span lang="es">Sobre mí</span></a>
+  <a href="#profile"><span lang="en">Profile</span><span lang="es">Perfil</span></a>
+  <a href="#research"><span lang="en">Research</span><span lang="es">Investigación</span></a>
+  <a href="#experience"><span lang="en">Experience</span><span lang="es">Experiencia</span></a>
+  <a href="#education"><span lang="en">Education</span><span lang="es">Educación</span></a>
+  <a href="#talks"><span lang="en">Talks</span><span lang="es">Charlas</span></a>
+  <a href="#teaching"><span lang="en">Teaching</span><span lang="es">Docencia</span></a>
+  <a href="#media"><span lang="en">Media</span><span lang="es">Medios</span></a>
+  <a href="#contact"><span lang="en">Contact</span><span lang="es">Contacto</span></a>
+ </nav>
+ <div class="lang" role="group" aria-label="Language"><button id="b-en" aria-pressed="true">EN</button><button id="b-es" aria-pressed="false">ES</button></div>
+</header>
 <style>
-main{padding:88px clamp(28px,6.5vw,104px) 88px}
+main{--px:clamp(24px,6.5vw,104px);padding:0 var(--px) 88px}
+main section:first-of-type{margin-top:72px}
 main section{max-width:700px}
 main section:not(:first-of-type){margin-top:96px}
 h2{font-weight:400;font-size:22px;line-height:1.2;letter-spacing:-.018em;margin-bottom:22px}
@@ -116,7 +123,7 @@ h2{font-weight:400;font-size:22px;line-height:1.2;letter-spacing:-.018em;margin-
 a.ul{text-decoration:none;border-bottom:1px solid light-dark(#bdbdbd,#555);transition:border-color .2s}
 a.ul:hover{border-bottom-color:currentColor}
 aside .role a{color:#fff;text-decoration:none;border-bottom:1px solid #555}
-@media(max-width:600px){.it{grid-template-columns:minmax(0,1fr);gap:2px}main{padding-top:48px}main section:not(:first-of-type){margin-top:72px}.about p{font-size:16px}h2{font-size:21px}}
+@media(max-width:600px){.it{grid-template-columns:minmax(0,1fr);gap:2px}main section:first-of-type{margin-top:44px}main section:not(:first-of-type){margin-top:72px}.about p{font-size:16px}h2{font-size:21px}}
 </style>
 
 <style>
@@ -155,6 +162,26 @@ aside .role a{color:#fff;text-decoration:none;border-bottom:1px solid #555}
 </section>
 
 <style>
+.pf{display:grid;grid-template-columns:168px minmax(0,1fr);gap:24px;padding:20px 0;border-top:1px solid var(--line)}
+.pf:last-child{border-bottom:1px solid var(--line)}
+.pf h3{font-size:14px;font-weight:500;line-height:1.5;letter-spacing:-.005em}
+.pf h3 a{text-decoration:none;border-bottom:1px solid light-dark(#bdbdbd,#555)}
+.pf p{font-size:15px;line-height:1.72;color:light-dark(#262626,#dcdcdc);text-wrap:pretty}
+@media(max-width:600px){.pf{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section id="profile">
+ <h2><span lang="en">Profile</span><span lang="es">Perfil</span></h2>
+ <div>
+  <div class="pf"><h3><span lang="en">Technical AI safety</span><span lang="es">Seguridad técnica de la IA</span></h3><p><span lang="en">On the technical side, my focus is safety, mainly scalable oversight and evaluations. I have led this work as first author at top machine learning venues, including the NeurIPS main conference and workshops at NeurIPS and ICML, which has given me real experience running technical projects from the first question to the final paper.</span><span lang="es">En lo técnico, mi foco es la seguridad, sobre todo la supervisión escalable y las evaluaciones. Lideré este trabajo como primera autora en las principales conferencias de aprendizaje automático, incluida la conferencia principal de NeurIPS y workshops de NeurIPS e ICML, lo que me dio experiencia real conduciendo proyectos técnicos desde la primera pregunta hasta el paper final.</span></p></div>
+  <div class="pf"><h3><span lang="en">Cognitive science</span><span lang="es">Ciencias cognitivas</span></h3><p><span lang="en">At UCL and Stanford I worked within causal cognition groups in leading psychology departments. For eight months I was an experimental psychologist in all but name: posing theory-driven questions, testing them with human participants through tools such as Prolific, Qualtrics and jsPsych, and interpreting the results against the existing literature.</span><span lang="es">En UCL y Stanford trabajé en grupos de cognición causal de departamentos de psicología de primer nivel. Durante ocho meses fui, en la práctica, psicóloga experimental: planteé preguntas guiadas por la teoría, las puse a prueba con participantes humanos usando herramientas como Prolific, Qualtrics y jsPsych, e interpreté los resultados a la luz de la literatura existente.</span></p></div>
+  <div class="pf"><h3><span lang="en">AI governance</span><span lang="es">Gobernanza de la IA</span></h3><p><span lang="en">As a lawyer by training, governance is the field I know longest. Since joining IALAB in 2020 I have worked on initiatives and policy papers with the Inter-American Development Bank, the Wilson Center, the Konrad Adenauer Foundation and the Vatican. Along the way I have learned to make research accessible, to read what decision-makers need, and to know when to push and when to listen.</span><span lang="es">Como abogada de formación, la gobernanza es el campo que conozco desde hace más tiempo. Desde que me sumé a IALAB en 2020 trabajé en iniciativas y documentos de política con el Banco Interamericano de Desarrollo, el Wilson Center, la Fundación Konrad Adenauer y el Vaticano. En el camino aprendí a hacer accesible la investigación, a entender qué necesitan quienes toman decisiones y a saber cuándo insistir y cuándo escuchar.</span></p></div>
+  <div class="pf"><h3><span lang="en">Working across fields</span><span lang="es">Entre disciplinas</span></h3><p><span lang="en">I work within each of these fields on its own terms, and at times across them. What this path has given me is not only knowledge of three disciplines, but the ability to translate between them, to collaborate comfortably with people from very different backgrounds, and to take on whatever role a team needs.</span><span lang="es">Trabajo dentro de cada uno de estos campos con sus propias reglas y, a veces, entre ellos. Este recorrido no solo me dio conocimiento de tres disciplinas, sino también la capacidad de traducir entre ellas, de colaborar con personas de formaciones muy distintas y de asumir el rol que un equipo necesite.</span></p></div>
+  <div class="pf"><h3><span lang="en">Leading <a href="https://fair-uba.com/" target="_blank" rel="noopener">FAIR</a></span><span lang="es">Dirigir <a href="https://fair-uba.com/" target="_blank" rel="noopener">FAIR</a></span></h3><p><span lang="en">FAIR is where I have put curiosity, initiative and independence to work. I founded the group in 2024 and still lead it: I set the research agenda, look for funding, build and coordinate the team behind each project, and take care of the hundred small things that keep a group like this running. Together we have shown that a volunteer-run group at a law school in the Global South can produce AI research that holds its own internationally.</span><span lang="es">FAIR es donde puse en práctica la curiosidad, la iniciativa y la autonomía. Fundé el grupo en 2024 y lo sigo dirigiendo: defino la agenda de investigación, busco financiamiento, armo y coordino el equipo detrás de cada proyecto, y me ocupo de las cien pequeñas cosas que mantienen funcionando a un grupo como este. Juntos demostramos que un grupo voluntario en una facultad de Derecho del Sur Global puede producir investigación en IA que está a la altura a nivel internacional.</span></p></div>
+ </div>
+</section>
+
+
+<style>
 .filters{display:flex;flex-wrap:wrap;gap:2px 20px;margin:-6px 0 14px}
 .filters button{background:none;border:0;border-bottom:1px solid transparent;font:inherit;font-size:13px;color:var(--soft);cursor:pointer;padding:8px 0;min-height:38px}
 .filters .c{color:light-dark(#a0a0a0,#6f6f6f);margin-left:3px;font-variant-numeric:tabular-nums}
@@ -190,26 +217,39 @@ aside .role a{color:#fff;text-decoration:none;border-bottom:1px solid #555}
 </section>
 
 <style>
+.it .d{font-size:13.5px;line-height:1.65;color:light-dark(#3d3d3d,#c4c4c4);margin-top:7px;max-width:62ch;text-wrap:pretty}
+.bg .it .m{margin-top:6px}
+.it .t a{color:inherit;text-decoration:none;border-bottom:1px solid light-dark(#bdbdbd,#555)}
+.it .t a:hover{border-bottom-color:currentColor}
 .bg h3{font-weight:500;font-size:13px;color:var(--soft);margin:34px 0 8px}
 .bg h3:first-of-type{margin-top:0}
 </style>
-<section id="background" class="bg">
- <h2><span lang="en">Experience and education</span><span lang="es">Experiencia y formación</span></h2>
- <h3><span lang="en">Experience</span><span lang="es">Experiencia</span></h3>
+<section id="experience" class="bg">
+ <h2><span lang="en">Experience</span><span lang="es">Experiencia</span></h2>
  <div class="list">
-  <div class="it"><div class="y">2026</div><div><div class="t"><span lang="en">Research Visitor, Leverhulme Centre for the Future of Intelligence, University of Cambridge</span><span lang="es">Investigadora visitante, Leverhulme Centre for the Future of Intelligence, Universidad de Cambridge</span></div><div class="m"><span lang="en">With Prof. José Hernández-Orallo. Defining AI red lines on a scientific basis, using capability and propensity profiles</span><span lang="es">Con el Prof. José Hernández-Orallo. Definición de líneas rojas para la IA con base científica, a partir de perfiles de capacidades y propensiones</span></div></div></div>
-  <div class="it"><div class="y">2026</div><div><div class="t"><span lang="en">Research Visitor, Causality in Cognition Lab, Stanford University</span><span lang="es">Investigadora visitante, Causality in Cognition Lab, Universidad de Stanford</span></div><div class="m"><span lang="en">With Prof. Tobias Gerstenberg. Human and LLM cooperation, and foreseeability in responsibility attribution for AI harms</span><span lang="es">Con el Prof. Tobias Gerstenberg. Cooperación entre humanos y LLMs, y el rol de la previsibilidad en la atribución de responsabilidad por daños de la IA</span></div></div></div>
-  <div class="it"><div class="y">2025</div><div><div class="t"><span lang="en">Research Visitor, Causal Cognition Lab, University College London</span><span lang="es">Investigadora visitante, Causal Cognition Lab, University College London</span></div><div class="m"><span lang="en">With Prof. David Lagnado. How people attribute causal responsibility to AI systems for harmful outcomes</span><span lang="es">Con el Prof. David Lagnado. Cómo las personas atribuyen responsabilidad causal a sistemas de IA por resultados dañinos</span></div></div></div>
-  <div class="it"><div class="y"><span lang="en">Since 2024</span><span lang="es">Desde 2024</span></div><div><div class="t"><span lang="en">Founder and Director, <a class="ul" href="https://fair-uba.com/" target="_blank" rel="noopener">FAIR</a>, University of Buenos Aires</span><span lang="es">Fundadora y directora, <a class="ul" href="https://fair-uba.com/" target="_blank" rel="noopener">FAIR</a>, Universidad de Buenos Aires</span></div><div class="m"><span lang="en">Funded by the Pathfinder Fellowship (Kairos) and CEGIA</span><span lang="es">Con financiamiento de Pathfinder Fellowship (Kairos) y CEGIA</span></div></div></div>
-  <div class="it"><div class="y"><span lang="en">Since 2020</span><span lang="es">Desde 2020</span></div><div><div class="t"><span lang="en">Researcher, IALAB, University of Buenos Aires</span><span lang="es">Investigadora, IALAB, Universidad de Buenos Aires</span></div><div class="m"><span lang="en">AI governance research with the IDB, CAF, the Wilson Center, Universidad del Rosario and the Pontifical Academy of Social Sciences</span><span lang="es">Investigación en gobernanza de la IA con el BID, CAF, el Wilson Center, la Universidad del Rosario y la Academia Pontificia de Ciencias Sociales</span></div></div></div>
+  <div class="it"><div class="y">2024</div><div><div class="t"><span lang="en">Founder and Director, <a href="https://fair-uba.com/" target="_blank" rel="noopener">FAIR</a></span><span lang="es">Fundadora y directora, <a href="https://fair-uba.com/" target="_blank" rel="noopener">FAIR</a></span></div><div class="au"><span lang="en">Frontier Artificial Intelligence Research, Buenos Aires</span><span lang="es">Frontier Artificial Intelligence Research, Buenos Aires</span></div><div class="d"><span lang="en">Founded and direct FAIR, a volunteer-based, multidisciplinary AI safety research group at the Faculty of Law of the University of Buenos Aires. The group aims to contribute to AI safety research while building local research capacity: mentoring early-career researchers and supporting their professional development. I set the research agenda and coordinate a team of around 20 researchers, and have secured funding for the group from the Pathfinder Fellowship (Kairos) and CEGIA (Brazil). Through Pathfinder, I was also selected as one of the organisers awarded an individual stipend for the first semester of 2026.</span><span lang="es">Fundé y dirijo FAIR, un grupo de investigación en seguridad de la IA, voluntario y multidisciplinario, en la Facultad de Derecho de la Universidad de Buenos Aires. El grupo busca aportar a la investigación en seguridad de la IA mientras forma capacidad de investigación local: mentorea a investigadores en formación y acompaña su desarrollo profesional. Defino la agenda de investigación, coordino un equipo de alrededor de 20 investigadores y conseguí financiamiento para el grupo de Pathfinder Fellowship (Kairos) y CEGIA (Brasil). A través de Pathfinder, también fui seleccionada como una de las organizadoras que recibieron un estipendio individual para el primer semestre de 2026.</span></div><div class="m"><span lang="en">June 2024 to present</span><span lang="es">Junio de 2024 a la actualidad</span></div></div></div>
+  <div class="it"><div class="y">2020</div><div><div class="t"><span lang="en">Researcher, IALAB</span><span lang="es">Investigadora, IALAB</span></div><div class="au"><span lang="en">Laboratory of Innovation and Artificial Intelligence, University of Buenos Aires</span><span lang="es">Laboratorio de Innovación e Inteligencia Artificial, Universidad de Buenos Aires</span></div><div class="d"><span lang="en">Led and conducted research on the societal implications and governance of AI in collaboration with national and international organisations, including the Inter-American Development Bank (IDB), CAF (Development Bank of Latin America and the Caribbean), the Wilson Center (US), Universidad del Rosario (Colombia) and the Pontifical Academy of Social Sciences of the Vatican.</span><span lang="es">Lideré y realicé investigación sobre las implicancias sociales y la gobernanza de la IA junto a organizaciones nacionales e internacionales, entre ellas el Banco Interamericano de Desarrollo (BID), CAF (Banco de Desarrollo de América Latina y el Caribe), el Wilson Center (EE. UU.), la Universidad del Rosario (Colombia) y la Academia Pontificia de Ciencias Sociales del Vaticano.</span></div><div class="m"><span lang="en">September 2020 to present</span><span lang="es">Septiembre de 2020 a la actualidad</span></div></div></div>
+  <div class="it"><div class="y">2023</div><div><div class="t"><span lang="en">Legal Engineer, Legal Hub</span><span lang="es">Legal Engineer, Legal Hub</span></div><div class="au">Buenos Aires</div><div class="d"><span lang="en">Took part in multidisciplinary teams to design solutions for the introduction of AI in the legal departments of high-profile Argentine corporations. Drafted commercial agreements, privacy policies for AI systems and other cybersecurity-related documentation.</span><span lang="es">Participé en equipos multidisciplinarios que diseñaron soluciones para incorporar IA en los departamentos legales de grandes empresas argentinas. Redacté contratos comerciales, políticas de privacidad para sistemas de IA y otra documentación vinculada a ciberseguridad.</span></div><div class="m"><span lang="en">February 2023 to January 2024</span><span lang="es">Febrero de 2023 a enero de 2024</span></div></div></div>
+  <div class="it"><div class="y">2022</div><div><div class="t"><span lang="en">Quantitative Services Staff, Ernst &amp; Young Global Delivery Services</span><span lang="es">Quantitative Services Staff, Ernst &amp; Young Global Delivery Services</span></div><div class="au">Buenos Aires</div><div class="d"><span lang="en">Conducted IT research for high-profile corporations in the US. Interviewed clients to understand their technological developments, selected and monitored projects that qualified for tax benefits, and prepared reports for the US government.</span><span lang="es">Realicé investigación en tecnología para grandes empresas de Estados Unidos. Entrevisté a clientes para entender sus desarrollos tecnológicos, seleccioné y seguí proyectos que calificaban para beneficios impositivos y preparé informes para el gobierno de Estados Unidos.</span></div><div class="m"><span lang="en">June to August 2022</span><span lang="es">Junio a agosto de 2022</span></div></div></div>
  </div>
- <h3><span lang="en">Education</span><span lang="es">Formación</span></h3>
+</section>
+
+<section id="education" class="bg">
+ <h2><span lang="en">Education</span><span lang="es">Educación</span></h2>
  <div class="list">
-  <div class="it"><div class="y"><span lang="en">Since 2023</span><span lang="es">Desde 2023</span></div><div><div class="t"><span lang="en">PhD in Security, Risk and Vulnerability, University of Genoa</span><span lang="es">Doctorado en Seguridad, Riesgo y Vulnerabilidad, Universidad de Génova</span></div><div class="m"><span lang="en">Expected completion February 2027</span><span lang="es">Finalización estimada: febrero de 2027</span></div></div></div>
-  <div class="it"><div class="y">2023</div><div><div class="t"><span lang="en">Columbia Summer Program in American Law, Amsterdam</span><span lang="es">Columbia Summer Program in American Law, Ámsterdam</span></div><div class="m"><span lang="en">Full scholarship for academic excellence</span><span lang="es">Beca completa por excelencia académica</span></div></div></div>
-  <div class="it"><div class="y">2023</div><div><div class="t"><span lang="en">Law degree, University of Buenos Aires</span><span lang="es">Abogada, Universidad de Buenos Aires</span></div><div class="m"><span lang="en">Honours diploma. Exchange terms at Universidad Complutense de Madrid and NYU Buenos Aires</span><span lang="es">Diploma de honor. Intercambios en la Universidad Complutense de Madrid y NYU Buenos Aires</span></div></div></div>
+  <div class="it"><div class="y">2026</div><div><div class="t"><span lang="en">Research Visitor, <a href="https://www.lcfi.ac.uk/" target="_blank" rel="noopener">Leverhulme Centre for the Future of Intelligence</a></span><span lang="es">Investigadora visitante, <a href="https://www.lcfi.ac.uk/" target="_blank" rel="noopener">Leverhulme Centre for the Future of Intelligence</a></span></div><div class="au"><span lang="en">University of Cambridge. Supervised by Prof. José Hernández-Orallo</span><span lang="es">Universidad de Cambridge. Bajo la supervisión del Prof. José Hernández-Orallo</span></div><div class="d"><span lang="en">Red lines project: defining AI red lines on a scientific basis, using capability and propensity profiles to predict when AI systems approach or cross into high-risk regions. Also started a project on detecting sandbagging with the ADeLe framework.</span><span lang="es">Proyecto de líneas rojas: definir líneas rojas para la IA con base científica, usando perfiles de capacidades y propensiones para predecir cuándo un sistema de IA se acerca o entra en zonas de alto riesgo. También inicié un proyecto para detectar sandbagging con el marco ADeLe.</span></div><div class="m"><span lang="en">September to November 2026</span><span lang="es">Septiembre a noviembre de 2026</span></div></div></div>
+  <div class="it"><div class="y">2026</div><div><div class="t"><span lang="en">Research Visitor, <a href="https://cicl.stanford.edu/" target="_blank" rel="noopener">Causality in Cognition Lab</a></span><span lang="es">Investigadora visitante, <a href="https://cicl.stanford.edu/" target="_blank" rel="noopener">Causality in Cognition Lab</a></span></div><div class="au"><span lang="en">Department of Psychology, Stanford University. Supervised by Prof. Tobias Gerstenberg</span><span lang="es">Departamento de Psicología, Universidad de Stanford. Bajo la supervisión del Prof. Tobias Gerstenberg</span></div><div class="d"><span lang="en">Projects on human and LLM cooperation (funded by the Toyota Research Institute) and, as lead, on how foreseeability shapes responsibility attribution for harms caused by AI systems.</span><span lang="es">Proyectos sobre cooperación entre humanos y LLMs (financiado por el Toyota Research Institute) y, como líder, sobre cómo la previsibilidad influye en la atribución de responsabilidad por daños causados por sistemas de IA.</span></div><div class="m"><span lang="en">April to June 2026</span><span lang="es">Abril a junio de 2026</span></div></div></div>
+  <div class="it"><div class="y">2025</div><div><div class="t"><span lang="en">Research Visitor, <a href="https://causalcognition.wixstudio.com/casualcognitionlab" target="_blank" rel="noopener">Causal Cognition Lab</a></span><span lang="es">Investigadora visitante, <a href="https://causalcognition.wixstudio.com/casualcognitionlab" target="_blank" rel="noopener">Causal Cognition Lab</a></span></div><div class="au"><span lang="en">Faculty of Brain Sciences, University College London. Supervised by Prof. David Lagnado</span><span lang="es">Facultad de Ciencias del Cerebro, University College London. Bajo la supervisión del Prof. David Lagnado</span></div><div class="d"><span lang="en">Experiments on how people attribute causal responsibility to AI systems for harmful outcomes, across misuse and misalignment scenarios (published at IASEAI 2026).</span><span lang="es">Experimentos sobre cómo las personas atribuyen responsabilidad causal a sistemas de IA por resultados dañinos, en escenarios de mal uso y de desalineación (publicado en IASEAI 2026).</span></div><div class="m"><span lang="en">February to June 2025</span><span lang="es">Febrero a junio de 2025</span></div></div></div>
+  <div class="it"><div class="y">2023</div><div><div class="t"><span lang="en">PhD Program in Security, Risk and Vulnerability</span><span lang="es">Doctorado en Seguridad, Riesgo y Vulnerabilidad</span></div><div class="au"><span lang="en">University of Genoa</span><span lang="es">Universidad de Génova</span></div><div class="m"><span lang="en">November 2023 to present. Expected completion February 2027</span><span lang="es">Noviembre de 2023 a la actualidad. Finalización estimada: febrero de 2027</span></div></div></div>
+  <div class="it"><div class="y">2023</div><div><div class="t"><span lang="en">Columbia Summer Program in American Law</span><span lang="es">Columbia Summer Program in American Law</span></div><div class="au"><span lang="en">Columbia University, Amsterdam</span><span lang="es">Universidad de Columbia, Ámsterdam</span></div><div class="d"><span lang="en">Selected and awarded a full scholarship for academic excellence.</span><span lang="es">Seleccionada y becada en su totalidad por excelencia académica.</span></div><div class="m"><span lang="en">July 2023</span><span lang="es">Julio de 2023</span></div></div></div>
+  <div class="it"><div class="y">2023</div><div><div class="t"><span lang="en">Exchange Law Student, NYU Buenos Aires Center</span><span lang="es">Estudiante de intercambio en Derecho, NYU Buenos Aires Center</span></div><div class="au"><span lang="en">New York University</span><span lang="es">Universidad de Nueva York</span></div><div class="m"><span lang="en">February to May 2023</span><span lang="es">Febrero a mayo de 2023</span></div></div></div>
+  <div class="it"><div class="y">2022</div><div><div class="t"><span lang="en">Exchange Law Student</span><span lang="es">Estudiante de intercambio en Derecho</span></div><div class="au">Universidad Complutense de Madrid</div><div class="d"><span lang="en">Concentration in Technology and Criminal Law. Collaborated with the group “Data science and soft computing for social analytics”.</span><span lang="es">Orientación en Tecnología y Derecho Penal. Colaboré con el grupo “Data science and soft computing for social analytics”.</span></div><div class="m"><span lang="en">September 2022 to January 2023</span><span lang="es">Septiembre de 2022 a enero de 2023</span></div></div></div>
+  <div class="it"><div class="y">2017</div><div><div class="t"><span lang="en">Lawyer</span><span lang="es">Abogada</span></div><div class="au"><span lang="en">University of Buenos Aires</span><span lang="es">Universidad de Buenos Aires</span></div><div class="d"><span lang="en">Concentration in Criminal Law. Grade average 9.03/10, honours diploma. Student assistant in the course “Constitutional Guarantees of Criminal Law”.</span><span lang="es">Orientación en Derecho Penal. Promedio 9,03/10, diploma de honor. Ayudante alumna en la materia “Garantías Constitucionales del Derecho Penal”.</span></div><div class="m"><span lang="en">July 2017 to July 2023</span><span lang="es">Julio de 2017 a julio de 2023</span></div></div></div>
  </div>
- <h3><span lang="en">Fellowships and awards</span><span lang="es">Programas y premios</span></h3>
+</section>
+
+<section id="awards" class="bg">
+ <h2><span lang="en">Fellowships and awards</span><span lang="es">Programas y premios</span></h2>
  <div class="list">
   <div class="it"><div class="y">2025</div><div><div class="t"><span lang="en">Arcadia Impact, AI and Governance track</span><span lang="es">Arcadia Impact, línea de IA y gobernanza</span></div><div class="m"><span lang="en">First place for the best project on Gradual Human Disempowerment</span><span lang="es">Primer puesto al mejor proyecto sobre Gradual Human Disempowerment</span></div></div></div>
   <div class="it"><div class="y">2024</div><div><div class="t">BlueDot Impact, AI Safety Fundamentals: AI Alignment</div><div class="m"><span lang="en">Research project that became</span><span lang="es">Proyecto de investigación que dio origen a</span> Flattering to Deceive</div></div></div>
@@ -295,10 +335,10 @@ if(tl&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: r
  const tlo=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){tl.classList.add('in');tlo.disconnect()}},{threshold:.35});
  tlo.observe(tl);
 }
-const links=[...document.querySelectorAll('aside nav a')];
+const links=[...document.querySelectorAll('header.top nav a')];
 const spy=new IntersectionObserver(es=>{
- es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}});
-},{rootMargin:'-30% 0px -60% 0px'});
+ es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const on=links.find(a=>a.classList.contains('on'));if(on&&on.parentElement.scrollWidth>on.parentElement.clientWidth){on.parentElement.scrollTo({left:on.offsetLeft-24,behavior:'smooth'})}}});
+},{rootMargin:'-20% 0px -70% 0px'});
 document.querySelectorAll('main section').forEach(s=>spy.observe(s));
 }
 </script>
