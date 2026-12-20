@@ -42,7 +42,17 @@ aside .role{font-size:13.5px;line-height:1.6;color:#a3a3a3;margin-top:10px;max-w
 @media(min-width:901px) and (max-height:1000px){aside h1{margin-top:22px}}
 aside .meta{display:flex;flex-direction:column;flex:1}
 .contact-l{list-style:none;margin-top:28px;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
-.contact-l a{color:#b8b8b8;text-decoration:none;transition:color .2s}
+.contact-l a{color:#b8b8b8;text-decoration:none;transition:color .2s;display:inline-flex;align-items:center;gap:10px}
+.contact-l .ic{width:14px;height:14px;flex:none;color:#fff}
+.contact-l img.ic{object-fit:contain;filter:invert(1)}
+.contact-l.light{margin-top:18px;gap:8px;font-size:15px}
+.contact-l.light a{color:var(--ink)}
+.contact-l.light a span{border-bottom:1px solid transparent;transition:border-color .2s}
+.contact-l.light a:hover span{border-bottom-color:currentColor}
+.contact-l.light .ic{color:var(--ink);width:15px;height:15px}
+.contact-l.light img.ic{filter:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .contact-l.light img.ic{filter:invert(1)}}
+:root[data-theme=dark] .contact-l.light img.ic{filter:invert(1)}
 .contact-l a:hover{color:#fff}
 header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin:0 calc(-1*var(--px));padding:0 var(--px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}
 header.top nav{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;height:100%;align-items:stretch}
@@ -72,10 +82,10 @@ header.top nav a.on{color:var(--ink);border-bottom-color:var(--ink)}
    <p class="role"><span lang="en">AI safety researcher. PhD candidate, University of Genoa. Founder and director of <a href="https://fair-uba.com/" target="_blank" rel="noopener">FAIR</a>, University of Buenos Aires.</span><span lang="es">Investigadora en seguridad de la IA. Doctoranda, Universidad de Génova. Fundadora y directora de <a href="https://fair-uba.com/" target="_blank" rel="noopener">FAIR</a>, Universidad de Buenos Aires.</span></p>
   </div>
   <ul class="contact-l">
-   <li><a href="mailto:victoriacarrouba@gmail.com">victoriacarrouba@gmail.com</a></li>
-   <li><a href="https://scholar.google.com/citations?user=Ndc4M3YAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
-   <li><a href="https://github.com/Victoria-carro" target="_blank" rel="noopener">GitHub</a></li>
-   <li><a href="https://fair-uba.com/" target="_blank" rel="noopener">FAIR</a></li>
+   <li><a href="mailto:victoriacarrouba@gmail.com"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4" width="21" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m2.5 6.5 9.5 7 9.5-7" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>victoriacarrouba@gmail.com</span></a></li>
+   <li><a href="https://scholar.google.com/citations?user=Ndc4M3YAAAAJ" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg><span>Google Scholar</span></a></li>
+   <li><a href="https://github.com/Victoria-carro" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a></li>
+   <li><a href="https://fair-uba.com/" target="_blank" rel="noopener"><img class="ic fair" src="assets/favicon-180.png" alt="" aria-hidden="true"><span>FAIR</span></a></li>
   </ul>
  </div>
 </aside>
@@ -348,10 +358,14 @@ aside .role a{color:#fff;text-decoration:none;border-bottom:1px solid #555}
 </style>
 <section id="contact" class="contact">
  <h2><span lang="en">Contact</span><span lang="es">Contacto</span></h2>
- <p lang="en">For research collaborations, talks or teaching, write to me at</p>
- <p lang="es">Para colaboraciones de investigación, charlas o docencia, escribime a</p>
- <a class="mail" href="mailto:victoriacarrouba@gmail.com">victoriacarrouba@gmail.com</a>
- <div class="row"><a href="https://scholar.google.com/citations?user=Ndc4M3YAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a href="https://github.com/Victoria-carro" target="_blank" rel="noopener">GitHub</a><a href="https://fair-uba.com/" target="_blank" rel="noopener">FAIR</a></div>
+ <p lang="en">For research collaborations, talks or teaching, write to me or find me here:</p>
+ <p lang="es">Para colaboraciones de investigación, charlas o docencia, escribime o encontrame acá:</p>
+ <ul class="contact-l light">
+   <li><a href="mailto:victoriacarrouba@gmail.com"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4" width="21" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m2.5 6.5 9.5 7 9.5-7" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>victoriacarrouba@gmail.com</span></a></li>
+   <li><a href="https://scholar.google.com/citations?user=Ndc4M3YAAAAJ" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg><span>Google Scholar</span></a></li>
+   <li><a href="https://github.com/Victoria-carro" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a></li>
+   <li><a href="https://fair-uba.com/" target="_blank" rel="noopener"><img class="ic fair" src="assets/favicon-180.png" alt="" aria-hidden="true"><span>FAIR</span></a></li>
+  </ul>
  <small>© 2026 María Victoria Carro</small>
 </section>
 </main>
