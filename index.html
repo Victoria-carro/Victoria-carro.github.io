@@ -301,6 +301,13 @@ aside .role a{color:#fff;text-decoration:none;border-bottom:1px solid #555}
 .vid+.vid{margin-top:36px}
 .vid .frame{position:relative;aspect-ratio:16/9;background:#111;border-radius:10px;overflow:hidden}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#111;cursor:pointer;display:block}
+.play img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .2s}
+.play:hover img{opacity:.92}
+.pb{position:absolute;left:20px;top:20px;width:60px;height:60px;border-radius:50%;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);transition:transform .2s,background .2s}
+.pb:after{content:'';position:absolute;left:24px;top:18px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent #fff}
+.play:hover .pb{transform:scale(1.06);background:#000}
+@media(max-width:600px){.pb{left:12px;top:12px;width:46px;height:46px}.pb:after{left:18px;top:14px;border-width:9px 0 9px 15px}}
 .vid figcaption{font-size:13.5px;line-height:1.6;color:var(--soft);margin-top:12px;max-width:62ch}
 .vid figcaption b{color:var(--ink);font-weight:500;margin-right:8px}
 .vid figcaption .dt{margin-right:8px}
@@ -310,8 +317,8 @@ aside .role a{color:#fff;text-decoration:none;border-bottom:1px solid #555}
 <section id="media">
  <h2><span lang="en">In the media</span><span lang="es">En los medios</span></h2>
  <div class="sub"><h3><span lang="en">Television</span><span lang="es">Televisión</span></h3></div>
-  <figure class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/kW1U7_s9sGs" title="Canal 7 Noticias" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption><b>Canal 7 Noticias</b><span class="dt"><span lang="en">December 16, 2026</span><span class="ds"><span lang="es">16 de diciembre de 2026</span></span><span lang="en">“Paradoxes of artificial intelligence”, with María Victoria Carro at the Faculty of Law, University of Buenos Aires</span><span lang="es">“Paradojas de la inteligencia artificial”, con María Victoria Carro en la Facultad de Derecho de la Universidad de Buenos Aires</span>. <span lang="en">In Spanish</span><span lang="es">En español</span></span></figcaption></figure>
-  <figure class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/sioQBKeY4hI?start=9768" title="Infobae en Vivo" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption><b>Infobae en Vivo</b><span class="dt"><span lang="en">December 14, 2026</span><span class="ds"><span lang="es">14 de diciembre de 2026</span></span><span lang="en">María Victoria Carro on our study of AI debate</span><span lang="es">María Victoria Carro sobre nuestro estudio sobre el debate en IA</span>. <span lang="en">In Spanish</span><span lang="es">En español</span></span></figcaption></figure>
+  <figure class="vid"><div class="frame"><button class="play" data-id="kW1U7_s9sGs" data-start="0" aria-label="Play video: Canal 7 Noticias"><img src="assets/press/canal7-2026-12-16.jpg" alt="María Victoria Carro on Canal 7 Noticias" loading="lazy"><span class="pb" aria-hidden="true"></span></button></div><figcaption><b>Canal 7 Noticias</b><span class="dt"><span lang="en">December 16, 2026</span><span class="ds"><span lang="es">16 de diciembre de 2026</span></span><span lang="en">“Paradoxes of artificial intelligence”, with María Victoria Carro at the Faculty of Law, University of Buenos Aires</span><span lang="es">“Paradojas de la inteligencia artificial”, con María Victoria Carro en la Facultad de Derecho de la Universidad de Buenos Aires</span>. <span lang="en">In Spanish</span><span lang="es">En español</span></span></figcaption></figure>
+  <figure class="vid"><div class="frame"><button class="play" data-id="sioQBKeY4hI" data-start="9768" aria-label="Play video: Infobae en Vivo"><img src="assets/press/infobae-2026-12-14.jpg" alt="María Victoria Carro on Infobae en Vivo" loading="lazy"><span class="pb" aria-hidden="true"></span></button></div><figcaption><b>Infobae en Vivo</b><span class="dt"><span lang="en">December 14, 2026</span><span class="ds"><span lang="es">14 de diciembre de 2026</span></span><span lang="en">María Victoria Carro on our study of AI debate</span><span lang="es">María Victoria Carro sobre nuestro estudio sobre el debate en IA</span>. <span lang="en">In Spanish</span><span lang="es">En español</span></span></figcaption></figure>
  <div class="sub"><h3><span lang="en">Press</span><span lang="es">Prensa</span></h3></div>
  <div class="list">
   <div class="it"><div class="y"><span lang="en">Dec 2026</span><span lang="es">Dic. 2026</span></div><div><div class="t"><span lang="en">In search of answers: truth after the algorithm</span><span lang="es">En busca de respuestas: la verdad después del algoritmo</span></div><div class="m"><span class="v"><span lang="en">In Spanish</span><span lang="es">En español</span></span><span class="lk"><a href="https://www.lanacion.com.ar/opinion/en-busca-de-respuestas-la-verdad-despues-del-algoritmo-nid01122026/" target="_blank" rel="noopener">La Nación</a></span></div></div></div>
@@ -361,6 +368,7 @@ const tabs=[...document.querySelectorAll('.tabs [role=tab]')];
 const showTab=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})};
 tabs.forEach((t,i)=>{t.addEventListener('click',()=>showTab(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];showTab(n);n.focus()}})});
 if(tabs.length)showTab(tabs[0]);
+document.querySelectorAll('.play').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');const st=+b.dataset.start||0;f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0'+(st?'&start='+st:'');f.title=b.getAttribute('aria-label');f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;b.replaceWith(f)}));
 const fb=[...document.querySelectorAll('#filters button')];
 const pubs=[...document.querySelectorAll('#pubs .it')];
 fb.forEach(b=>{const f=b.dataset.f;const n=f==='all'?pubs.length:pubs.filter(p=>p.dataset.t===f).length;const c=document.createElement('span');c.className='c';c.textContent='('+n+')';b.appendChild(c)});
