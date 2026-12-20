@@ -297,17 +297,18 @@ aside .role a{color:#fff;text-decoration:none;border-bottom:1px solid #555}
 </section>
 
 <style>
-.vid{margin:18px 0 0;max-width:520px}
+.vid{margin:24px auto 0;max-width:536px}
 .vid+.vid{margin-top:36px}
-.vid .frame{position:relative;aspect-ratio:16/9;background:#111;border-radius:10px;overflow:hidden}
+.vid .frame{position:relative;aspect-ratio:16/9;background:#111;overflow:hidden}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#111;cursor:pointer;display:block}
 .play img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .2s}
 .play:hover img{opacity:.92}
-.pb{position:absolute;left:var(--fx,50%);top:var(--fy,50%);width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:rgba(0,0,0,.82);backdrop-filter:blur(6px);transition:transform .2s,background .2s}
-.pb:after{content:'';position:absolute;left:39px;top:30px;border-style:solid;border-width:18px 0 18px 28px;border-color:transparent transparent transparent #fff}
-.play:hover .pb{transform:scale(1.06);background:#000}
-@media(max-width:600px){.pb{width:72px;height:72px;margin:-36px 0 0 -36px}.pb:after{left:29px;top:22px;border-width:14px 0 14px 21px}}
+.pb{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.25);transition:transform .2s}
+.pb:after{content:'';position:absolute;left:33px;top:26px;border-style:solid;border-width:12px 0 12px 16px;border-color:transparent transparent transparent #000}
+.play:hover .pb{transform:scale(1.06)}
+.dur{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:500;padding:3px 7px;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.pb{width:60px;height:60px;margin:-30px 0 0 -30px}.pb:after{left:26px;top:20px;border-width:10px 0 10px 13px}}
 .vid figcaption{font-size:13.5px;line-height:1.6;color:var(--soft);margin-top:12px;max-width:62ch}
 .vid figcaption b{color:var(--ink);font-weight:500;margin-right:8px}
 .vid figcaption .dt{margin-right:8px}
@@ -317,8 +318,8 @@ aside .role a{color:#fff;text-decoration:none;border-bottom:1px solid #555}
 <section id="media">
  <h2><span lang="en">In the media</span><span lang="es">En los medios</span></h2>
  <div class="sub"><h3><span lang="en">Television</span><span lang="es">Televisión</span></h3></div>
-  <figure class="vid"><div class="frame"><button class="play" style="--fx:58%;--fy:38%" data-id="kW1U7_s9sGs" data-start="0" aria-label="Play video: Canal 7 Noticias"><img src="assets/press/canal7-2026-12-16.jpg" alt="María Victoria Carro on Canal 7 Noticias" loading="lazy"><span class="pb" aria-hidden="true"></span></button></div><figcaption><b>Canal 7 Noticias</b><span class="dt"><span lang="en">December 16, 2026</span><span class="ds"><span lang="es">16 de diciembre de 2026</span></span><span lang="en">“Paradoxes of artificial intelligence”, with María Victoria Carro at the Faculty of Law, University of Buenos Aires</span><span lang="es">“Paradojas de la inteligencia artificial”, con María Victoria Carro en la Facultad de Derecho de la Universidad de Buenos Aires</span>. <span lang="en">In Spanish</span><span lang="es">En español</span></span></figcaption></figure>
-  <figure class="vid"><div class="frame"><button class="play" style="--fx:50%;--fy:36%" data-id="sioQBKeY4hI" data-start="9768" aria-label="Play video: Infobae en Vivo"><img src="assets/press/infobae-2026-12-14.jpg" alt="María Victoria Carro on Infobae en Vivo" loading="lazy"><span class="pb" aria-hidden="true"></span></button></div><figcaption><b>Infobae en Vivo</b><span class="dt"><span lang="en">December 14, 2026</span><span class="ds"><span lang="es">14 de diciembre de 2026</span></span><span lang="en">María Victoria Carro on our study of AI debate</span><span lang="es">María Victoria Carro sobre nuestro estudio sobre el debate en IA</span>. <span lang="en">In Spanish</span><span lang="es">En español</span></span></figcaption></figure>
+  <figure class="vid"><div class="frame"><button class="play" data-id="kW1U7_s9sGs" data-start="0" aria-label="Play video: Canal 7 Noticias"><img src="assets/press/canal7-2026-12-16.jpg" alt="María Victoria Carro on Canal 7 Noticias" loading="lazy"><span class="pb" aria-hidden="true"></span><span class="dur">2:14</span></button></div><figcaption><b>Canal 7 Noticias</b><span class="dt"><span lang="en">December 16, 2026</span><span class="ds"><span lang="es">16 de diciembre de 2026</span></span><span lang="en">“Paradoxes of artificial intelligence”, with María Victoria Carro at the Faculty of Law, University of Buenos Aires</span><span lang="es">“Paradojas de la inteligencia artificial”, con María Victoria Carro en la Facultad de Derecho de la Universidad de Buenos Aires</span>. <span lang="en">In Spanish</span><span lang="es">En español</span></span></figcaption></figure>
+  <figure class="vid"><div class="frame"><button class="play" data-id="sioQBKeY4hI" data-start="9768" aria-label="Play video: Infobae en Vivo"><img src="assets/press/infobae-2026-12-14.jpg" alt="María Victoria Carro on Infobae en Vivo" loading="lazy"><span class="pb" aria-hidden="true"></span><span class="dur">12:32</span></button></div><figcaption><b>Infobae en Vivo</b><span class="dt"><span lang="en">December 14, 2026</span><span class="ds"><span lang="es">14 de diciembre de 2026</span></span><span lang="en">María Victoria Carro on our study of AI debate</span><span lang="es">María Victoria Carro sobre nuestro estudio sobre el debate en IA</span>. <span lang="en">In Spanish</span><span lang="es">En español</span></span></figcaption></figure>
  <div class="sub"><h3><span lang="en">Press</span><span lang="es">Prensa</span></h3></div>
  <div class="list">
   <div class="it"><div class="y"><span lang="en">Dec 2026</span><span lang="es">Dic. 2026</span></div><div><div class="t"><span lang="en">In search of answers: truth after the algorithm</span><span lang="es">En busca de respuestas: la verdad después del algoritmo</span></div><div class="m"><span class="v"><span lang="en">In Spanish</span><span lang="es">En español</span></span><span class="lk"><a href="https://www.lanacion.com.ar/opinion/en-busca-de-respuestas-la-verdad-despues-del-algoritmo-nid01122026/" target="_blank" rel="noopener">La Nación</a></span></div></div></div>
