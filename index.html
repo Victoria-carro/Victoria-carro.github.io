@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>María Victoria Carro</title>
-<meta name="claude:search" content="Personal academic website of an AI safety researcher, with a fixed black side column holding a color portrait, name and navigation. Each menu item opens its own view: a short introduction with a timeline of research visits, a longer profile, publications, education, experience with filters by type, talks, teaching and media coverage. Minimal black and white design set in Inter, with an English and Spanish language switch.">
+<meta name="claude:search" content="Personal academic website of an AI safety researcher, with a fixed black side column holding a color portrait, name and navigation. The main page scrolls through a short introduction with a timeline of research visits, publications, education, experience, talks, teaching and media, while a longer profile opens in its own tab with filters by type, talks, teaching and media coverage. Minimal black and white design set in Inter, with an English and Spanish language switch.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
@@ -96,8 +96,8 @@ header.top nav a.on{color:var(--ink);border-bottom-color:var(--ink)}
 </header>
 <style>
 main{--px:clamp(24px,6.5vw,104px);padding:0 var(--px) 88px}
-main section{margin-top:72px}
-main section#awards{margin-top:88px}
+main section{margin-top:104px}
+main section#about,main section#profile{margin-top:72px}
 main section#contact{margin-top:112px;padding-top:40px;border-top:1px solid var(--line)}
 main section{max-width:700px}
 h2{font-weight:400;font-size:22px;line-height:1.2;letter-spacing:-.018em;margin-bottom:22px}
@@ -124,7 +124,7 @@ h2{font-weight:400;font-size:22px;line-height:1.2;letter-spacing:-.018em;margin-
 a.ul{text-decoration:none;border-bottom:1px solid light-dark(#bdbdbd,#555);transition:border-color .2s}
 a.ul:hover{border-bottom-color:currentColor}
 aside .role a{color:#fff;text-decoration:none;border-bottom:1px solid #555}
-@media(max-width:600px){.it{grid-template-columns:minmax(0,1fr);gap:2px}main section{margin-top:40px}main section#awards{margin-top:64px}main section#contact{margin-top:80px}.about p{font-size:16px}h2{font-size:21px}}
+@media(max-width:600px){.it{grid-template-columns:minmax(0,1fr);gap:2px}main section{margin-top:72px}main section#about,main section#profile{margin-top:40px}main section#contact{margin-top:80px}.about p{font-size:16px}h2{font-size:21px}}
 </style>
 
 <style>
@@ -361,24 +361,27 @@ if(tl&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: r
  const tlo=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){tl.classList.add('in');tlo.disconnect()}},{threshold:.35});
  tlo.observe(tl);
 }
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 const links=[...document.querySelectorAll('header.top nav a')];
-const views=links.map(a=>a.getAttribute('href').slice(1));
 const secs=[...document.querySelectorAll('main section')];
-const group={education:['education','awards']};
-const top=document.querySelector('header.top');
-const show=(id,scroll)=>{
- if(!views.includes(id))id='about';
- const keep=group[id]||[id];
- secs.forEach(x=>{x.hidden=!(keep.includes(x.id)||x.id==='contact')});
- links.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- const on=links.find(a=>a.classList.contains('on'));
- if(on&&on.parentElement.scrollWidth>on.parentElement.clientWidth)on.parentElement.scrollTo({left:on.offsetLeft-24,behavior:'smooth'});
- if(scroll){const y=matchMedia('(max-width:900px)').matches?Math.round(document.querySelector('main').getBoundingClientRect().top+window.scrollY):0;if(window.scrollY>y)window.scrollTo({top:y,behavior:'instant'})}
+const main=document.querySelector('main');
+const ids=links.map(a=>a.getAttribute('href').slice(1));
+let mode='';
+const mark=id=>{links.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});const on=links.find(a=>a.classList.contains('on'));if(on&&on.parentElement.scrollWidth>on.parentElement.clientWidth)on.parentElement.scrollTo({left:on.offsetLeft-24,behavior:'smooth'})};
+const setMode=m=>{if(m===mode)return false;mode=m;secs.forEach(x=>{x.hidden=m==='profile'?!(x.id==='profile'||x.id==='contact'):x.id==='profile'});return true};
+const mainTop=()=>matchMedia('(max-width:900px)').matches?Math.round(main.getBoundingClientRect().top+window.scrollY):0;
+const go=(id,how)=>{
+ if(id==='profile'){setMode('profile');mark('profile');window.scrollTo({top:mainTop(),behavior:'instant'});return}
+ const changed=setMode('main');
+ const el=document.getElementById(id);
+ if(!el||id==='about'){mark('about');window.scrollTo({top:id==='about'||!el?mainTop():0,behavior:changed?'instant':how});return}
+ mark(id);el.scrollIntoView({behavior:changed?'instant':how});
 };
-links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href').slice(1);history.pushState(null,'','#'+id);show(id,true)}));
-window.addEventListener('popstate',()=>show(location.hash.slice(1),true));
-const h=location.hash.slice(1);
-if(h==='contact'){show('about');document.getElementById('contact').scrollIntoView()}else show(h);
+links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.getAttribute('href').slice(1);history.pushState(null,'','#'+id);go(id,'smooth')}));
+window.addEventListener('popstate',()=>go(location.hash.slice(1)||'about','instant'));
+const spy=new IntersectionObserver(es=>{if(mode!=='main')return;es.forEach(e=>{if(e.isIntersecting){const id=e.target.id==='awards'?'education':e.target.id;if(ids.includes(id))mark(id)}})},{rootMargin:'-25% 0px -65% 0px'});
+secs.forEach(x=>spy.observe(x));
+{const h=location.hash.slice(1);if(h==='profile')go('profile','instant');else{setMode('main');mark('about');if(h&&document.getElementById(h))document.getElementById(h).scrollIntoView({behavior:'instant'})}}
 }
 </script>
 </body>
