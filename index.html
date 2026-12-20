@@ -171,31 +171,38 @@ aside .role a{color:#fff;text-decoration:none;border-bottom:1px solid #555}
  <p lang="en">In 2024 I founded <a class="ul" href="https://fair-uba.com/" target="_blank" rel="noopener"><strong>FAIR</strong></a>, a multidisciplinary AI safety research group at the University of Buenos Aires, and I continue to lead it today. I set the research agenda, look for funding, build and coordinate the team behind each project, and take care of the hundred small things that keep a group like this running.</p>
  <p lang="es">En 2024 fundé <a class="ul" href="https://fair-uba.com/" target="_blank" rel="noopener"><strong>FAIR</strong></a>, un grupo de investigación multidisciplinario en seguridad de la IA en la Universidad de Buenos Aires, que sigo dirigiendo hoy. Defino la agenda de investigación, busco financiamiento, armo y coordino el equipo detrás de cada proyecto, y me ocupo de las cien pequeñas cosas que mantienen funcionando a un grupo como este.</p>
 <style>
-.now{margin-top:40px;background:light-dark(#f5f5f4,#191919);border-radius:14px;padding:22px 26px 10px}
+.now{margin-top:40px;background:light-dark(#f5f5f4,#191919);border-radius:14px;padding:22px 26px 12px}
 .now .nh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
 .now .nh b{font-size:15px;font-weight:500;letter-spacing:-.01em}.now .nh span.u{font-size:12.5px;color:var(--soft)}
-.now ul{list-style:none}
-.now li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:start;padding:11px 0;border-top:1px solid light-dark(#e4e4e2,#2a2a2a);font-size:14px;line-height:1.6}
+.now h4{font-size:15px;font-weight:500;letter-spacing:-.01em;margin-top:18px;padding-top:18px;border-top:1px solid light-dark(#dcdcda,#333)}
+.now ul{list-style:none;margin-top:4px}
+.now li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:start;padding:11px 0;border-top:1px solid light-dark(#e6e6e4,#262626);font-size:14px;line-height:1.6}
 .now li:first-child{border-top:0}
 .now li .k{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums;padding-top:1px}
-.now li.on .k{color:var(--ink);font-weight:500;display:flex;align-items:center;gap:7px;min-height:22px}
-.now li.on .k:before{content:'';width:6px;height:6px;border-radius:50%;background:var(--ink)}
 .now li .tx{color:light-dark(#2f2f2f,#cfcfcf)}
+.now li .tx .tg{margin-right:8px}
 .now li a{color:inherit;text-decoration:none;border-bottom:1px solid light-dark(#bdbdbd,#555)}
 .now li a:hover{border-bottom-color:currentColor}
-.now li.on+li.on{border-top-color:transparent;padding-top:4px}
-.now li.on+li:not(.on){border-top-color:light-dark(#cfcfcd,#3a3a3a)}
-@media(max-width:600px){.now{padding:18px 18px 6px}.now li{grid-template-columns:minmax(0,1fr);gap:2px}.now li.on .k[aria-hidden]{display:none}}
+.tg{display:inline-block;font-size:11.5px;font-weight:500;line-height:1;padding:4px 8px;border-radius:20px;white-space:nowrap;vertical-align:1px}
+.tg.cf{background:light-dark(#ece6f8,#2a2238);color:light-dark(#5b35a6,#c9b5f2)}
+.tg.ts{background:light-dark(#e3ecfb,#1b2638);color:light-dark(#1e4fae,#a9c4f5)}
+.tg.cs{background:light-dark(#e2f2e7,#18291e);color:light-dark(#1d6b3c,#9fd8b1)}
+.tg.gv{background:light-dark(#fbeedd,#2e2416);color:light-dark(#8f5410,#efc58f)}
+.tg.ph{background:light-dark(#e9e9e7,#2a2a2a);color:light-dark(#444,#cfcfcf)}
+@media(max-width:600px){.now{padding:18px 18px 8px}.now li{grid-template-columns:minmax(0,1fr);gap:4px}}
 </style>
 <div class="now" id="news">
  <div class="nh"><b><span lang="en">News</span><span lang="es">Novedades</span></b><span class="u"><span lang="en">Updated December 2026</span><span lang="es">Actualizado en diciembre de 2026</span></span></div>
  <ul>
-  <li class="on"><span class="k"><span lang="en">Now</span><span lang="es">Ahora</span></span><span class="tx"><span lang="en">Working on a scientific basis for AI red lines, using capability and propensity profiles, with José Hernández-Orallo (Leverhulme Centre for the Future of Intelligence, Cambridge).</span><span lang="es">Trabajando en una base científica para definir líneas rojas para la IA a partir de perfiles de capacidades y propensiones, con José Hernández-Orallo (Leverhulme Centre for the Future of Intelligence, Cambridge).</span></span></li>
-  <li class="on"><span class="k" aria-hidden="true"></span><span class="tx"><span lang="en">Detecting sandbagging, when AI systems deliberately underperform on evaluations, using the ADeLe framework.</span><span lang="es">Detectando sandbagging, cuando un sistema de IA rinde menos a propósito en las evaluaciones, con el marco ADeLe.</span></span></li>
-  <li class="on"><span class="k" aria-hidden="true"></span><span class="tx"><span lang="en">Studying how foreseeability shapes responsibility attribution for AI harms, with Tobias Gerstenberg (Stanford).</span><span lang="es">Estudiando cómo la previsibilidad influye en la atribución de responsabilidad por daños de la IA, con Tobias Gerstenberg (Stanford).</span></span></li>
-  <li class="on"><span class="k" aria-hidden="true"></span><span class="tx"><span lang="en">Finishing my PhD at the University of Genoa, expected February 2027.</span><span lang="es">Terminando mi doctorado en la Universidad de Génova, con finalización estimada en febrero de 2027.</span></span></li>
-  <li><span class="k"><span lang="en">Dec 2026</span><span lang="es">Dic. 2026</span></span><span class="tx"><span lang="en">Presented “Humans Correct Their Judgments Through Debate, but Weaker AI Models Do Not” at the NeurIPS 2026 Main Track in Sydney. <a href="https://arxiv.org/abs/2610.28539" target="_blank" rel="noopener">Paper</a></span><span lang="es">Presenté “Humans Correct Their Judgments Through Debate, but Weaker AI Models Do Not” en la conferencia principal de NeurIPS 2026 en Sídney. <a href="https://arxiv.org/abs/2610.28539" target="_blank" rel="noopener">Paper</a></span></span></li>
-  <li><span class="k">2026</span><span class="tx"><span lang="en">“Identity Shapes the Propensity to Cooperate in Large Language Models” accepted at <a href="https://www.iaseai.org/our-programs/iaseai27" target="_blank" rel="noopener">IASEAI 2027</a>.</span><span lang="es">“Identity Shapes the Propensity to Cooperate in Large Language Models” fue aceptado en <a href="https://www.iaseai.org/our-programs/iaseai27" target="_blank" rel="noopener">IASEAI 2027</a>.</span></span></li>
+  <li><span class="k"><span lang="en">Feb 2027</span><span lang="es">Feb. 2027</span></span><span class="tx"><span class="tg cf"><span lang="en">Conference</span><span lang="es">Conferencia</span></span><span lang="en">Two first-author papers accepted at <a href="https://www.iaseai.org/our-programs/iaseai27" target="_blank" rel="noopener">IASEAI 2027</a>. I will be presenting them in Paris in February.</span><span lang="es">Dos papers como primera autora aceptados en <a href="https://www.iaseai.org/our-programs/iaseai27" target="_blank" rel="noopener">IASEAI 2027</a>. Los voy a presentar en París en febrero.</span></span></li>
+  <li><span class="k"><span lang="en">Dec 2026</span><span lang="es">Dic. 2026</span></span><span class="tx"><span class="tg cf"><span lang="en">Conference</span><span lang="es">Conferencia</span></span><span lang="en">Presented “Humans Correct Their Judgments Through Debate, but Weaker AI Models Do Not” at the NeurIPS 2026 Main Track in Sydney. <a href="https://arxiv.org/abs/2610.28539" target="_blank" rel="noopener">Paper</a></span><span lang="es">Presenté “Humans Correct Their Judgments Through Debate, but Weaker AI Models Do Not” en la conferencia principal de NeurIPS 2026 en Sídney. <a href="https://arxiv.org/abs/2610.28539" target="_blank" rel="noopener">Paper</a></span></span></li>
+ </ul>
+ <h4><span lang="en">Ongoing projects</span><span lang="es">Proyectos en curso</span></h4>
+ <ul>
+  <li><span class="k"><span class="tg gv"><span lang="en">AI governance</span><span lang="es">Gobernanza</span></span></span><span class="tx"><span lang="en">A scientific basis for AI red lines, using capability and propensity profiles, with José Hernández-Orallo (Leverhulme Centre for the Future of Intelligence, Cambridge).</span><span lang="es">Una base científica para definir líneas rojas para la IA a partir de perfiles de capacidades y propensiones, con José Hernández-Orallo (Leverhulme Centre for the Future of Intelligence, Cambridge).</span></span></li>
+  <li><span class="k"><span class="tg ts"><span lang="en">Technical AI safety</span><span lang="es">Seguridad técnica</span></span></span><span class="tx"><span lang="en">Detecting sandbagging, when AI systems deliberately underperform on evaluations, using the ADeLe framework.</span><span lang="es">Detectar sandbagging, cuando un sistema de IA rinde menos a propósito en las evaluaciones, con el marco ADeLe.</span></span></li>
+  <li><span class="k"><span class="tg cs"><span lang="en">Cognitive science</span><span lang="es">Ciencias cognitivas</span></span></span><span class="tx"><span lang="en">How foreseeability shapes responsibility attribution for AI harms, with Tobias Gerstenberg (Stanford).</span><span lang="es">Cómo la previsibilidad influye en la atribución de responsabilidad por daños de la IA, con Tobias Gerstenberg (Stanford).</span></span></li>
+  <li><span class="k"><span class="tg ph"><span lang="en">PhD</span><span lang="es">Doctorado</span></span></span><span class="tx"><span lang="en">Finishing my PhD at the University of Genoa, expected February 2027.</span><span lang="es">Terminando mi doctorado en la Universidad de Génova, con finalización estimada en febrero de 2027.</span></span></li>
  </ul>
 </div>
 </section>
